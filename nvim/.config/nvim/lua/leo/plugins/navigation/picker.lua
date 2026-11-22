@@ -78,6 +78,7 @@ return {
             { "<leader>fi", function() Snacks.picker.gh_issue() end, desc = "GitHub Issues (open)" },
             { "<leader>fp", function() Snacks.picker.gh_pr() end, desc = "GitHub Pull Requests (open)" },
             { "<leader>fh", function() Snacks.picker.git_diff() end, desc = "Git Diff (Hunks)" },
+            { "<leader>fg", function() Snacks.picker.git_status() end, desc = "Git Status (modified files)" },
             { "<leader>ee", function() Snacks.explorer() end,                    desc = "File Explorer", },
             { "<leader>fb", function() Snacks.picker.buffers() end,              desc = "Buffers" },
             { "<leader>ft", function() Snacks.picker.todo_comments() end,        desc = "Todo" },
