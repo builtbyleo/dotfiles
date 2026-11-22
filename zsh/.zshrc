@@ -60,7 +60,7 @@ alias t="tmux"
 
 # Make completion case-insensitive
 # Example: "doc" can complete to "Documents"
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matches upper and lower
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # lowercase input matches upper and lower
 zstyle ':completion:*' menu no
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=always $realpath'
@@ -70,7 +70,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=alway
 autoload -Uz compinit
 _zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
 _stale_fpath=($^fpath(N-/e:'[[ $REPLY -nt $_zcompdump ]]':))
-if [[ -f $_zcompdump ]] && (( ! $#_stale_fpath )); then
+if [[ -f $_zcompdump ]] && ((! $#_stale_fpath)); then
     compinit -C -d $_zcompdump
 else
     rm -f $_zcompdump
@@ -82,6 +82,9 @@ unset _zcompdump _stale_fpath
 
 # fzf
 source <(fzf --zsh)
+
+export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {} 2>/dev/null || cat {}'"
 
 # fzf completions
 source ~/fzf-tab/fzf-tab.plugin.zsh
@@ -105,3 +108,5 @@ source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # colour syntax highlights
 eval "$($HOMEBREW_PREFIX/bin/zsh-patina activate)"
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
