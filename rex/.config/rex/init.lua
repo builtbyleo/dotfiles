@@ -19,23 +19,33 @@ for i = 1, 9 do
 	rex.bind("ctrl+a>" .. i, "client.tab.goto", { index = i })
 end
 
--- n/p wrap around: on the last tab "next" can't run, so the older binding
--- (go to tab 1) runs instead of the key leaking to the shell. Same for "p".
+-- n/p wrap around. One action computes the target tab itself, so there's a
+-- single binding per key and nothing falls through to the shell.
 rex.action({
-	name = "tab_last",
-	title = "Go to Last Tab",
-	run = function()
+	name = "tab_cycle",
+	title = "Cycle Tabs (wrapping)",
+	args = { step = "number" },
+	run = function(_, args)
 		local view, err = rex.session.view({})
 		if view == nil then
 			error(err, 0)
 		end
-		rex.client.queue("client.tab.goto", { index = #view.windows })
+		local n = #view.windows
+		if n <= 1 then
+			return
+		end
+		local cur = 1
+		for i, w in ipairs(view.windows) do
+			if w.window_id == view.active_window_id then
+				cur = i
+				break
+			end
+		end
+		rex.client.queue("client.tab.goto", { index = (cur - 1 + args.step) % n + 1 })
 	end,
 })
-rex.bind("ctrl+a>n", "client.tab.goto", { index = 1 }) -- fallback
-rex.bind("ctrl+a>n", "client.tab.next")
-rex.bind("ctrl+a>p", "tab_last") -- fallback
-rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>n", "tab_cycle", { step = 1 })
+rex.bind("ctrl+a>p", "tab_cycle", { step = -1 })
 
 -- Sessions -------------------------------------------------------------------
 rex.bind("ctrl+a>s", "session.switch") -- picker
@@ -79,6 +89,9 @@ end
 rex.bind("resize/=", "pane.balance")
 rex.bind("resize/enter", "client.mode.exit") -- escape already leaves any mode
 
+-- Copy mode ------------------------------------------------------------------
+rex.bind("ctrl+a>y", "pane.copy_mode.enter")
+
 -- Extras ---------------------------------------------------------------------
 rex.bind("ctrl+a>a", "client.sidebar.activity.toggle") -- also cmd+.
 rex.bind("ctrl+a>/", "client.find.open")
@@ -92,3 +105,49 @@ end)
 if not ok then
 	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
 end
+
+local SHELL = "com.superlogical.terminal.shell"
+
+-- Working directory of the focused pane. The terminal's `pwd` is only set if
+-- the shell reports it (OSC 7), so fall back to the foreground process's cwd.
+local function focused_pwd(ctx)
+	local args = { session_id = ctx.session_id, block_id = ctx.block_id }
+	local pwd = rex.block.call("com.superlogical.terminal", "pwd", args)
+	if type(pwd) == "table" and pwd.pwd and pwd.pwd ~= "" then
+		return pwd.pwd
+	end
+	local proc = rex.block.call("com.superlogical.terminal", "process", args)
+	if type(proc) == "table" then
+		if proc.foreground and proc.foreground.cwd then
+			return proc.foreground.cwd
+		end
+		if proc.ancestors and proc.ancestors[1] then
+			return proc.ancestors[1].cwd
+		end
+	end
+	return nil
+end
+
+rex.action({
+	name = "lazygit_float",
+	title = "Open Lazygit in Floating Pane",
+	keywords = "git",
+	run = function(ctx, args)
+		local _, err = rex.session.new_layer({
+			bounds = { 0.05, 0.05, 0.9, 0.9 },
+			focus = true,
+			layout = rex.layout.block({
+				flavor = SHELL,
+				options = { command = { "lazygit" }, cwd = focused_pwd(ctx) },
+			}),
+		})
+		if err ~= nil then
+			error(err, 0)
+		end
+	end,
+})
+rex.bind("ctrl+a>g", "lazygit_float")
+
+require("rex-thumbs").setup({
+	key = "ctrl+a>f",
+})
