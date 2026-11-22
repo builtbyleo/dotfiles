@@ -16,7 +16,6 @@ return {
 				"ruff",
 				"pyright",
 				"vtsls",
-				"gopls",
 				"typos_lsp",
 				"tailwindcss",
 				"svelte",

@@ -6,10 +6,10 @@ return {
 		local conform = require("conform")
 		conform.setup({
 			formatters_by_ft = {
-				javascript = { "oxfmt" },
-				typescript = { "oxfmt" },
-				javascriptreact = { "oxfmt" },
-				typescriptreact = { "oxfmt" },
+				javascript = { "biome", "oxfmt", stop_after_first = true },
+				typescript = { "biome", "oxfmt", stop_after_first = true },
+				javascriptreact = { "biome", "oxfmt", stop_after_first = true },
+				typescriptreact = { "biome", "oxfmt", stop_after_first = true },
 				svelte = { "oxfmt" },
 				css = { "oxfmt" },
 				html = { "oxfmt" },
@@ -23,6 +23,10 @@ return {
 				sh = { "shfmt" },
 				zsh = { "shfmt" },
 				markdown = { "oxfmt" },
+			},
+			formatters = {
+				-- Only use biome in projects that have a biome config; otherwise fall through to oxfmt.
+				biome = { require_cwd = true },
 			},
 			format_on_save = function()
 				if vim.g.autoformat == false then
