@@ -2,11 +2,12 @@
 nvim/.config/nvim/.netrwhist
 /tmux/.config/tmux/plugins
 
-# pi: secrets and runtime state never belong in the repo
-pi/.pi/agent/auth.json
-pi/.pi/agent/models-store.json
-pi/.pi/agent/sessions/
-pi/.pi/agent/trust.json
+# pi: ~/.pi/agent links to pi/.pi/agent, so pi's auth, sessions and packages
+# land here. Track only the config; everything else stays out of the repo.
+pi/.pi/agent/*
+!pi/.pi/agent/settings.json
+!pi/.pi/agent/pi-fff.json
+!pi/.pi/agent/themes/
 pi/.pi/web-search.json
 pi/.pi/**/*.log
 
