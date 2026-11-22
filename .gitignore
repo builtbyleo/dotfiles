@@ -15,3 +15,4 @@ pi/.pi/**/*.log
 agents/.agents/skills/rex/
 agents/.agents/.DS_Store
 agents/.agents/skills/.DS_Store
+/rex/.config/rex/rex-thumbs
