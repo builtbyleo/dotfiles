@@ -11,15 +11,6 @@ return {
 		init = function()
 			vim.g.rustaceanvim = {
 				dap = {},
-				server = {
-					default_settings = {
-						["rust-analyzer"] = {
-							rustfmt = {
-								extraArgs = { "+nightly" },
-							},
-						},
-					},
-				},
 			}
 		end,
 	},

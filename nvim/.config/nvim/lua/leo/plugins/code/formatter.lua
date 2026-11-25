@@ -23,10 +23,14 @@ return {
 				sh = { "shfmt" },
 				zsh = { "shfmt" },
 				markdown = { "oxfmt" },
+				rust = { "rustfmt" },
 			},
 			formatters = {
-				-- Only use biome in projects that have a biome config; otherwise fall through to oxfmt.
 				biome = { require_cwd = true },
+				rustfmt = {
+					command = vim.fn.expand("~/.cargo/bin/rustfmt"),
+					prepend_args = { "+nightly" },
+				},
 			},
 			format_on_save = function()
 				if vim.g.autoformat == false then
