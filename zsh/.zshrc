@@ -19,6 +19,7 @@ setopt interactive_comments no_beep
 
 # executables
 path=(
+    $HOME/.git-ai/bin
     $HOME/.local/share/mise/shims
     $HOMEBREW_PREFIX/opt/ffmpeg-full/bin
     $HOMEBREW_PREFIX/bin
@@ -55,12 +56,9 @@ alias t="tmux"
 
 # ~~~~~~~~~~~ Completion ~~~~~~~~~~~
 
-# Enable interactive completion menu selection
-# zstyle ':completion:*' menu select
-
-# Make completion case-insensitive
-# Example: "doc" can complete to "Documents"
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # lowercase input matches upper and lower
+# case-insensitive matching ("doc" -> "Documents")
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+# menu handled by fzf-tab
 zstyle ':completion:*' menu no
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=always $realpath'
@@ -77,6 +75,10 @@ else
     compinit -d $_zcompdump
 fi
 unset _zcompdump _stale_fpath
+
+# carapace: multi-shell completions (must come after compinit, before fzf-tab)
+export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
+source <(carapace _carapace)
 
 # ~~~~~~~~~~~ Sourcing and Plugins ~~~~~~~~~~~
 
@@ -109,4 +111,5 @@ source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # colour syntax highlights
 eval "$($HOMEBREW_PREFIX/bin/zsh-patina activate)"
 
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+# worktrunk
+(($+commands[wt])) && eval "$(command wt config shell init zsh)"
