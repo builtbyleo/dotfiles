@@ -1,35 +1,20 @@
 return {
 	{
-		"CoreyKaylor/diffbandit.nvim",
-		cmd = {
-			"DiffBandit",
-			"DiffBanditBuffers",
-			"DiffBanditFolderDiff",
-			"DiffBanditGit",
-			"DiffBanditGitCurrent",
-			"DiffBanditCommitPanel",
-			"DiffBanditGitMenu",
-			"DiffBanditGitLog",
-			"DiffBanditGitCommit",
-			"DiffBanditGitCompare",
-			"DiffBanditGitCheckout",
-			"DiffBanditMerge",
-		},
+		"esmuellert/codediff.nvim",
+		dependencies = { "MunifTanjim/nui.nvim" },
+		cmd = "CodeDiff",
 		opts = {
-			actions = { keys = { toggle_stage = "-" } },
-			git = { panel = { keys = { toggle_stage = "-", toggle_amend = "ga" } } },
-			folder = { keys = { toggle_expand = "<Tab>" } },
-			ui = {
-				kitty = {
-					cell_px = { 17, 41 },
-					image_colorspace = "srgb",
+			keymaps = {
+				view = {
+					next_hunk = "]h",
+					prev_hunk = "[h",
 				},
 			},
 		},
-		-- stylua: ignore
-		keys = {
-			{ "<leader>gd", "<Cmd>DiffBanditGitCurrent<CR>", desc = "Diff entire buffer" },
-		},
+	      -- stylua: ignore
+	       keys = {
+	           { "<leader>gd",":CodeDiff file HEAD<CR>", desc = "Diff entire buffer" },
+	       },
 	},
 	{
 		"nvim-mini/mini.nvim",
