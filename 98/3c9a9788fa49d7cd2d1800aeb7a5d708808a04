@@ -1,0 +1,19 @@
+tuicr/.config/tuicr/config.toml
+  s_7d72217b8b1d85::t_7277a3f73df8aa 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "983c9a9788fa49d7cd2d1800aeb7a5d708808a04",
+  "prompts": {},
+  "sessions": {
+    "s_7d72217b8b1d85": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2170e-7d0e-77f8-87de-38ab3f6a88a3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
