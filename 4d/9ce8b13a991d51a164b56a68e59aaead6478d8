@@ -1,0 +1,14 @@
+nvim/.config/nvim/lua/leo/plugins/utilities/git.lua
+  h_7bf770442c5f55 3-5,7-10,14-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4d9ce8b13a991d51a164b56a68e59aaead6478d8",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
