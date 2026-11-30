@@ -1,0 +1,14 @@
+nvim/.config/nvim/lua/leo/plugins/ui/colourscheme.lua
+  h_7bf770442c5f55 2-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "489d84d66f4c00618cd638d4287fb7ca7db8a8c3",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
