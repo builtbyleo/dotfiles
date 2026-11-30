@@ -1,0 +1,79 @@
+#!/usr/bin/env zsh
+# zupdate: check / update plugins installed as git clones, then reset the zsh
+# caches so the new versions are picked up.
+#
+#   zupdate --check   show what's outdated (fetches, changes nothing)
+#   zupdate           pull everything outdated, clear caches
+
+emulate -L zsh -o err_return -o pipe_fail
+
+clones=(
+    ~/fzf-tab
+    ~/.config/rex/rex-thumbs
+    ~/.config/rex/rex-worktrunk
+)
+
+check=0
+case ${1-} in
+    -c|--check) check=1 ;;
+    '') ;;
+    -h|--help) sed -n '2,7p' $0 | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) print -u2 "zupdate: unknown option '$1' (try --check)"; exit 2 ;;
+esac
+
+bold=$'\e[1m' dim=$'\e[2m' green=$'\e[32m' yellow=$'\e[33m' red=$'\e[31m' off=$'\e[0m'
+typeset -a stale
+
+for dir in $clones; do
+    name=${dir:t}
+    if [[ ! -d $dir/.git ]] {
+        print "  ${red}✗${off} $name ${dim}(missing: $dir)${off}"
+        continue
+    }
+    if ! git -C $dir fetch --quiet 2>/dev/null; then
+        print "  ${red}✗${off} $name ${dim}(fetch failed)${off}"
+        continue
+    fi
+    behind=$(git -C $dir rev-list --count HEAD..@{u} 2>/dev/null || print 0)
+    if (( behind == 0 )) {
+        print "  ${green}✓${off} $name ${dim}$(git -C $dir log -1 --format='%h, %cr')${off}"
+        continue
+    }
+    stale+=($dir)
+    print "  ${yellow}↑${off} $name ${dim}$behind new commit(s)${off}"
+    git -C $dir log --format="      ${dim}%h %s (%cr)${off}" HEAD..@{u} | head -5
+    (( behind > 5 )) && print "      ${dim}…${off}"
+    # don't clobber local edits
+    [[ -n $(git -C $dir status --porcelain) ]] &&
+        print "      ${red}has local changes, will be skipped${off}"
+done
+
+print
+if (( ! $#stale )) {
+    print "${green}everything up to date${off}"
+    exit 0
+}
+if (( check )) {
+    print "${yellow}$#stale outdated${off}, run ${bold}zupdate${off} to update"
+    exit 0
+}
+
+for dir in $stale; do
+    if [[ -n $(git -C $dir status --porcelain) ]] {
+        print "${red}skipping ${dir:t}${off} (local changes)"
+        continue
+    }
+    print "${bold}pulling ${dir:t}${off}"
+    git -C $dir pull --ff-only --quiet || print "  ${red}pull failed${off}"
+done
+
+# plugin code / completions may have changed: drop the caches so the next
+# shell regenerates them (one slightly slower launch)
+rm -rf ${XDG_CACHE_HOME:-$HOME/.cache}/zsh-smartcache \
+    ${ZDOTDIR:-$HOME}/.zcompdump(N) ${ZDOTDIR:-$HOME}/.zcompdump.zwc(N)
+print "${dim}cleared smartcache + .zcompdump${off}"
+
+(( ${stale[(I)*/rex/*]} )) && command -v rex >/dev/null &&
+    rex config reload >/dev/null 2>&1 && print "${dim}reloaded rex config${off}"
+
+print "${green}done${off}, open a new shell (or run ${bold}exec zsh${off})"
