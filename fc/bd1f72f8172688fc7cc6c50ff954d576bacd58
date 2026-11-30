@@ -1,0 +1,14 @@
+atuin/.config/atuin/config.toml
+  h_7bf770442c5f55 46,107-109,213,217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fcbd1f72f8172688fc7cc6c50ff954d576bacd58",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
