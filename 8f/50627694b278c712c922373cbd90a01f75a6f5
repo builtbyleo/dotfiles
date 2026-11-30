@@ -1,0 +1,19 @@
+rex/.config/rex/init.lua
+  s_adfe2c4e44b155::t_2912c3c43812b3 131-145,150-151,156-165,169-174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8f50627694b278c712c922373cbd90a01f75a6f5",
+  "prompts": {},
+  "sessions": {
+    "s_adfe2c4e44b155": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a229fb-d492-717b-8505-17dc726d2785",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
