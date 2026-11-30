@@ -1,0 +1,16 @@
+zsh/.zshrc
+  h_7bf770442c5f55 11-17,38,88-91,96,106,113,122,125
+zsh/zsh/smartcache.zsh
+  h_7bf770442c5f55 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "995c019bb10eaf8a8f1857c8265b6ead1de689da",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
