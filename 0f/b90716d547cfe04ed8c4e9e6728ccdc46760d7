@@ -1,0 +1,19 @@
+scripts/scripts/zupdate
+  s_adfe2c4e44b155::t_e5c43cb7781cd0 1-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0fb90716d547cfe04ed8c4e9e6728ccdc46760d7",
+  "prompts": {},
+  "sessions": {
+    "s_adfe2c4e44b155": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a229fb-d492-717b-8505-17dc726d2785",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
