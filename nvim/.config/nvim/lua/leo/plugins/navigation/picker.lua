@@ -32,7 +32,15 @@ return {
 				},
 				sources = {
 					explorer = {
-						include = { ".config", ".github", ".zshrc", ".gitignore", ".prettierrc", ".prettierignore" },
+						include = {
+							".config",
+							".github",
+							".zshrc",
+							".gitignore",
+							".prettierrc",
+							".prettierignore",
+							".pi",
+						},
 						layout = {
 							layout = {
 								width = 32,
