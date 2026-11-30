@@ -8,6 +8,13 @@ export FOUNDRY="$HOME/.foundry/bin"
 export XDG_CACHE_HOME="$HOME/.cache"
 export HOMEBREW_PREFIX="/opt/homebrew"
 
+# cached `eval "$(tool init zsh)"` (see zsh/smartcache.zsh)
+source ~/dotfiles/zsh/zsh/smartcache.zsh
+
+# file colours for eza + completion menus; 'ansi' follows the terminal palette (carvion)
+_vivid_init() { print -r -- "export LS_COLORS=${(q)$(vivid generate ansi)}"; }
+(($+commands[vivid])) && smartcache eval _vivid_init
+
 # ~~~~~~~~~~~ History + Options ~~~~~~~~~~~
 
 HISTSIZE=100000
@@ -19,7 +26,6 @@ setopt interactive_comments no_beep
 
 # executables
 path=(
-    $HOME/.git-ai/bin
     $HOME/.local/share/mise/shims
     $HOMEBREW_PREFIX/opt/ffmpeg-full/bin
     $HOMEBREW_PREFIX/bin
@@ -29,6 +35,7 @@ path=(
     $HOME/bin
     $HOME/.local/bin
     $SCRIPTS
+    "$HOME/Library/Application Support/carapace/bin"
 )
 
 # Remove duplicates + non-existent dirs
@@ -78,12 +85,15 @@ unset _zcompdump _stale_fpath
 
 # carapace: multi-shell completions (must come after compinit, before fzf-tab)
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
-source <(carapace _carapace)
+# its PATH line depends on the current $PATH (would churn the cache); path is
+# handled above instead
+_carapace_init() { carapace _carapace | grep -v 'carapace/bin:\$PATH'; }
+smartcache eval _carapace_init
 
 # ~~~~~~~~~~~ Sourcing and Plugins ~~~~~~~~~~~
 
 # fzf
-source <(fzf --zsh)
+smartcache eval fzf --zsh
 
 export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {} 2>/dev/null || cat {}'"
@@ -93,14 +103,14 @@ source ~/fzf-tab/fzf-tab.plugin.zsh
 
 # atuin
 zvm_after_init_commands+=(
-    'eval "$(atuin init zsh)"'
+    'smartcache eval atuin init zsh'
 )
 
 # vim mode
 source $HOMEBREW_PREFIX/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
 # zoxide
-eval "$(zoxide init zsh --cmd cd)"
+smartcache eval zoxide init zsh --cmd cd
 
 # pure prompt
 source ~/dotfiles/zsh/zsh/prompt.zsh
@@ -109,7 +119,7 @@ source ~/dotfiles/zsh/zsh/prompt.zsh
 source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # colour syntax highlights
-eval "$($HOMEBREW_PREFIX/bin/zsh-patina activate)"
+smartcache eval $HOMEBREW_PREFIX/bin/zsh-patina activate
 
 # worktrunk
-(($+commands[wt])) && eval "$(command wt config shell init zsh)"
+(($+commands[wt])) && smartcache eval wt config shell init zsh
