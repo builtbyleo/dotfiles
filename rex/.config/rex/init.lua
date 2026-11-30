@@ -128,26 +128,47 @@ local function focused_pwd(ctx)
 	return nil
 end
 
+-- Open a floating pane in the focused pane's directory. command = nil runs a shell.
+local function open_float(ctx, bounds, command)
+	local _, err = rex.session.new_layer({
+		bounds = bounds,
+		focus = true,
+		layout = rex.layout.block({
+			flavor = SHELL,
+			options = { command = command, cwd = focused_pwd(ctx) },
+		}),
+	})
+	if err ~= nil then
+		error(err, 0)
+	end
+end
+
 rex.action({
 	name = "lazygit_float",
 	title = "Open Lazygit in Floating Pane",
 	keywords = "git",
-	run = function(ctx, args)
-		local _, err = rex.session.new_layer({
-			bounds = { 0.05, 0.05, 0.9, 0.9 },
-			focus = true,
-			layout = rex.layout.block({
-				flavor = SHELL,
-				options = { command = { "lazygit" }, cwd = focused_pwd(ctx) },
-			}),
-		})
-		if err ~= nil then
-			error(err, 0)
-		end
+	run = function(ctx)
+		open_float(ctx, { 0.05, 0.05, 0.9, 0.9 }, { "lazygit" })
 	end,
 })
 rex.bind("ctrl+a>g", "lazygit_float")
 
+rex.action({
+	name = "scratch_float",
+	title = "Open Scratch Terminal in Floating Pane",
+	keywords = "shell terminal popup",
+	run = function(ctx)
+		open_float(ctx, { 0.1, 0.1, 0.8, 0.8 })
+	end,
+})
+rex.bind("ctrl+a>t", "scratch_float")
+
 require("rex-thumbs").setup({
 	key = "ctrl+a>f",
 })
+
+-- Worktrees via worktrunk (`wt`). Clone: git clone https://github.com/haxybaxy/rex-worktrunk
+-- ~/.config/rex/rex-worktrunk. Needs Rex → Settings → Rex Server → Remote Control.
+require("rex-worktrunk").setup({ base = "@", group = "tab", picker = "native" })
+rex.bind("ctrl+a>w", "worktree") -- switch / create
+rex.bind("ctrl+a>shift+w", "worktree_remove") -- W
