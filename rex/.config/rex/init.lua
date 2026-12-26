@@ -62,7 +62,6 @@ rex.bind("ctrl+a>enter", "pane.split.auto") -- best fit, same as cmd+enter
 rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>m", "pane.zoom")
 rex.bind("ctrl+a>=", "pane.balance")
-rex.bind("ctrl+a>f", "pane.float") -- float / unfloat
 rex.bind("ctrl+a>shift+1", "pane.move_to_new_tab") -- !
 rex.bind("ctrl+a>shift+[", "pane.move.left") -- {
 rex.bind("ctrl+a>shift+]", "pane.move.right") -- }
@@ -163,12 +162,28 @@ rex.action({
 })
 rex.bind("ctrl+a>t", "scratch_float")
 
-require("rex-thumbs").setup({
-	key = "ctrl+a>f",
+-- Amber (brew: amber-rex) manages GitHub plugins, pinned in amber-lock.json.
+-- After adding one: `rex config reload && amber install`. Update: `amber update`.
+local amber_root = data .. "/rex/plugins"
+local amber = dofile("/opt/homebrew/opt/amber-rex/libexec/amber.lua")
+amber.setup({
+	root = amber_root,
+	plugins = {
+		{
+			"xeind/rex-fingers",
+			build = "go build -o bin/rex-fingers .",
+			opts = {
+				binary = amber_root .. "/xeind/rex-fingers/bin/rex-fingers",
+				key = "ctrl+a>f",
+				window_key = "ctrl+a>shift+f",
+				-- qwerty hint letters minus "a": ctrl+hint opens a match, and ctrl+a is the prefix.
+				alphabet = "sdfwerzxvjkluopghtyb",
+			},
+		},
+		-- Worktrees via worktrunk (`wt`). Needs Rex → Settings → Rex Server → Remote Control.
+		{ "haxybaxy/rex-worktrunk", opts = { base = "@", group = "current-tab", picker = "native" } },
+	},
 })
-
--- Worktrees via worktrunk (`wt`). Clone: git clone https://github.com/haxybaxy/rex-worktrunk
--- ~/.config/rex/rex-worktrunk. Needs Rex → Settings → Rex Server → Remote Control.
-require("rex-worktrunk").setup({ base = "@", group = "tab", picker = "native" })
+rex.bind("ctrl+a>shift+a", "amber") -- A: plugin window in a float
 rex.bind("ctrl+a>w", "worktree") -- switch / create
 rex.bind("ctrl+a>shift+w", "worktree_remove") -- W

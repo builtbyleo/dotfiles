@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "plugins": {
+    "haxybaxy/rex-worktrunk": {
+      "commit": "a7f449d3caac9d30d6efc4cb78b3c99b2ae0d3f0"
+    },
+    "xeind/rex-fingers": {
+      "built": "b5b96280c995eb0d6cc153c84321c35cac9c55f9",
+      "commit": "b5b96280c995eb0d6cc153c84321c35cac9c55f9"
+    }
+  }
+}
