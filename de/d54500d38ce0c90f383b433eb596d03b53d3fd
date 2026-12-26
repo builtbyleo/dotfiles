@@ -1,0 +1,16 @@
+rex/.config/rex/amber-lock.json
+  h_7bf770442c5f55 1-12
+rex/.config/rex/init.lua
+  h_7bf770442c5f55 165-185,187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ded54500d38ce0c90f383b433eb596d03b53d3fd",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
