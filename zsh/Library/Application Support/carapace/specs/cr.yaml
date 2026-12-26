@@ -1,0 +1,22 @@
+name: cr
+description: Review changes with tuicr
+persistentflags:
+  -p, --path=: Filter the diff to a file or directory
+  -w, --working-tree: Include uncommitted changes
+completion:
+  flag:
+    path: ["$files"]
+commands:
+  - name: last
+    description: Review the latest commit
+  - name: base
+    description: Review branch changes since diverging from the default or specified branch
+    completion:
+      positional:
+        - ["$carapace.tools.git.LocalBranches", "$carapace.tools.git.RemoteBranches"]
+  - name: work
+    description: Review all uncommitted changes
+  - name: staged
+    description: Review staged changes only
+  - name: pr
+    description: Review a pull request
