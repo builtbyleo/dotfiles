@@ -1,0 +1,16 @@
+scripts/scripts/cr
+  h_7bf770442c5f55 1-35
+scripts/scripts/zupdate
+  h_7bf770442c5f55 3,65-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f629be13f5c7f31ce642adacd9e6ac663733247",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
