@@ -1,0 +1,35 @@
+#!/usr/bin/env zsh
+# cr: tuicr shortcuts; other commands and flags pass through unchanged.
+#
+#   cr last           review the last commit
+#   cr work           review the working tree
+#   cr staged         review staged changes
+#   cr base [BRANCH]  review from the fork point with BRANCH (default: origin's HEAD)
+
+case ${1-} in
+last)
+    shift
+    exec tuicr -r 'HEAD~1..HEAD' "$@"
+    ;;
+work)
+    shift
+    exec tuicr -w "$@"
+    ;;
+staged)
+    shift
+    git diff --cached --no-color | tuicr --stdin "$@"
+    ;;
+base)
+    shift
+    if [[ -n ${1-} && $1 != -* ]]; then
+        base=$1
+        shift
+    else
+        base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD) || base=main
+    fi
+    # Compare from the fork point, excluding unrelated changes on base.
+    fork=$(git merge-base "$base" HEAD) || exit 1
+    exec tuicr -r "$fork..HEAD" "$@"
+    ;;
+*) exec tuicr "$@" ;;
+esac

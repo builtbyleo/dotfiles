@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # zupdate: check / update plugins installed as git clones, then reset the zsh
-# caches so the new versions are picked up.
+# caches so the new versions are picked up. (Rex plugins: `amber update`.)
 #
 #   zupdate --check   show what's outdated (fetches, changes nothing)
 #   zupdate           pull everything outdated, clear caches
@@ -9,8 +9,6 @@ emulate -L zsh -o err_return -o pipe_fail
 
 clones=(
     ~/fzf-tab
-    ~/.config/rex/rex-thumbs
-    ~/.config/rex/rex-worktrunk
 )
 
 check=0
@@ -64,7 +62,10 @@ for dir in $stale; do
         continue
     }
     print "${bold}pulling ${dir:t}${off}"
-    git -C $dir pull --ff-only --quiet || print "  ${red}pull failed${off}"
+    if ! git -C $dir pull --ff-only --quiet; then
+        print "  ${red}pull failed${off}"
+        continue
+    fi
 done
 
 # plugin code / completions may have changed: drop the caches so the next
@@ -72,8 +73,5 @@ done
 rm -rf ${XDG_CACHE_HOME:-$HOME/.cache}/zsh-smartcache \
     ${ZDOTDIR:-$HOME}/.zcompdump(N) ${ZDOTDIR:-$HOME}/.zcompdump.zwc(N)
 print "${dim}cleared smartcache + .zcompdump${off}"
-
-(( ${stale[(I)*/rex/*]} )) && command -v rex >/dev/null &&
-    rex config reload >/dev/null 2>&1 && print "${dim}reloaded rex config${off}"
 
 print "${green}done${off}, open a new shell (or run ${bold}exec zsh${off})"
