@@ -1,0 +1,14 @@
+"zsh/Library/Application Support/carapace/specs/cr.yaml"
+  h_7bf770442c5f55 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb4b2db50a9c0a9f7160a797f444f3a3f8b39c30",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
