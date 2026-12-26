@@ -1,39 +1,60 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "claude-code",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": true,
   "enableInstallTelemetry": false,
-  "theme": "opencode",
   "compaction": {
     "enabled": true
   },
   "packages": [
     "npm:@ff-labs/pi-fff",
-    "npm:pi-web-access",
     "npm:pi-powerline-footer",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-vim",
     "npm:@ayulab/pi-rewind",
     "npm:pi-blackhole",
     "npm:@tintinweb/pi-subagents",
-    "https://github.com/earendil-works/pi-claude-code",
     "npm:pi-polish",
-    "npm:pi-opencode-theme"
+    "https://github.com/earendil-works/pi-claude-code",
+    "npm:pi-multi-pass",
+    "npm:pi-ketch",
+    "npm:pi-extmgr",
+    "npm:@juicesharp/rpiv-todo",
+    "../../Documents/sandbox/pi-branches",
+    "npm:pi-ayu-themes"
   ],
   "ayu": {
     "rewind": {
       "restoreOnTree": "ask"
     }
   },
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "powerline": {
+    "secondaryOverflow": "wrap",
+    "customItems": [
+      {
+        "id": "usage-bars",
+        "position": "right",
+        "selfColorize": true
+      }
+    ]
+  },
+  "treeFilterMode": "no-tools",
   "tuiMode": "fullscreen",
   "editorPaddingX": 0,
   "outputPad": 1,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:pi-blackhole\",\"scope\":\"user\"}": "0.5.19",
-    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.2"
-  }
+    "{\"source\":\"npm:pi-blackhole\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.27.0",
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.8.0",
+    "{\"source\":\"npm:pi-extmgr\",\"scope\":\"user\"}": "0.5.0"
+  },
+  "radiusIntroShown": true,
+  "theme": "ayu-dark"
 }

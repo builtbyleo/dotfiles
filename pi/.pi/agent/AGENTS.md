@@ -1,0 +1,1 @@
+- After making changes, run only the tests targeted at what you changed. Do not run the full test suite unless I explicitly ask, even if a project's instructions say to.
