@@ -1,0 +1,19 @@
+git/.gitconfig
+  s_bdb9fcbcfe89f1::t_a0f87f90a28e8b 19-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76054aaf02f797538b13aac8e0d6a72fe2d30892",
+  "prompts": {},
+  "sessions": {
+    "s_bdb9fcbcfe89f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "88357b23-36db-4bc7-801f-36172e990af4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
