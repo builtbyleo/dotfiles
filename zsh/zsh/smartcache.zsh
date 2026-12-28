@@ -7,7 +7,7 @@
 #
 # Refresh: automatic. Every launch re-runs the commands in the background and
 # rewrites any cache whose output changed (prints "smartcache: ... updated").
-# Force:   rm -rf ~/.cache/zsh-smartcache   (or `zupdate`)
+# Force:   rm -rf ~/.cache/zsh-smartcache
 # Bypass:  ZSH_SMARTCACHE_DISABLE=1 zsh      (A/B test if something seems off)
 
 ZSH_SMARTCACHE_DIR=${ZSH_SMARTCACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/zsh-smartcache}
