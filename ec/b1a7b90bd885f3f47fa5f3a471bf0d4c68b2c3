@@ -1,0 +1,14 @@
+.gitignore
+  h_7bf770442c5f55 11-16,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecb1a7b90bd885f3f47fa5f3a471bf0d4c68b2c3",
+  "prompts": {},
+  "humans": {
+    "h_7bf770442c5f55": {
+      "author": "builtbyleo <leonardpaturel@proton.me>"
+    }
+  }
+}
