@@ -1,2 +1,7 @@
 # tuicr config — https://github.com/agavra/tuicr/blob/main/docs/CONFIG.md
 theme = "ayu-mirage"
+leader = " "
+
+# The leader takes over Space, which expanded/collapsed files and folders.
+[keys.normal]
+";" = "toggle-expand"

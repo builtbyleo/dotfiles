@@ -18,7 +18,7 @@ return {
 				"vtsls",
 				"typos_lsp",
 				"tailwindcss",
-				"svelte",
+				"buf_ls",
 				"jsonls",
 			},
 		},

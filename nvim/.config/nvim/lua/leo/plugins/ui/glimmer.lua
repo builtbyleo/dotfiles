@@ -10,8 +10,11 @@ return {
 				enabled = true,
 			},
 		},
-		substitute = {
-			enabled = true,
+		-- needs on_substitute in code/substitute.lua
+		support = {
+			substitute = {
+				enabled = true,
+			},
 		},
 	},
 }

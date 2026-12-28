@@ -16,3 +16,12 @@
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [push]
 	autoSetupRemote = true
+[merge]
+	tool = codediff
+[mergetool "codediff"]
+	cmd = nvim \"$MERGED\" -c \"CodeDiff --exit-on-close merge \\\"$MERGED\\\"\"
+[mergetool]
+	keepBackup = false
+[trace2]
+	eventTarget = af_unix:stream:/Users/leo/.git-ai/internal/daemon/trace2.sock
+	eventNesting = 0

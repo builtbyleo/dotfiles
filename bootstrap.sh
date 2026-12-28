@@ -3,7 +3,6 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 TPM_DIR="$HOME/.tmux/plugins/tpm"
-FZF_TAB_DIR="$HOME/fzf-tab"
 
 log() {
     printf '\n==> %s\n' "$*"
@@ -82,15 +81,6 @@ stow_dotfiles() {
     fi
 }
 
-setup_plugins() {
-    log "Installing zsh plugins"
-
-    if [[ ! -d "$FZF_TAB_DIR/.git" ]]; then
-        git clone https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
-    fi
-
-}
-
 install_tmux_plugins() {
     log "Installing tmux plugins"
 
@@ -112,7 +102,6 @@ main() {
     install_foundry
     stow_dotfiles
     install_pi
-    setup_plugins
     install_tmux_plugins
 
     log "Bootstrap complete"
