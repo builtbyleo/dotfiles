@@ -8,6 +8,12 @@ pi/.pi/agent/*
 !pi/.pi/agent/settings.json
 !pi/.pi/agent/pi-fff.json
 !pi/.pi/agent/themes/
+!pi/.pi/agent/extensions/
+!pi/.pi/agent/skills/
+!pi/.pi/agent/AGENTS.md
+!pi/.pi/agent/keybindings.json
+!pi/.pi/agent/mcp.json
+pi/.pi/cache/
 pi/.pi/web-search.json
 pi/.pi/**/*.log
 
@@ -15,5 +21,4 @@ pi/.pi/**/*.log
 agents/.agents/skills/rex/
 agents/.agents/.DS_Store
 agents/.agents/skills/.DS_Store
-/rex/.config/rex/rex-thumbs
-/rex/.config/rex/rex-worktrunk
+/yazi/.config/yazi/flavors/ayu-dark.yazi
