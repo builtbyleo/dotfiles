@@ -37,6 +37,8 @@ return {
 				pattern = { [".*%.conf"] = "bash" },
 			})
 
+			vim.treesitter.language.register("starlark", "tiltfile")
+
 			-- Install missing parsers
 			local installed = ts.get_installed and ts.get_installed() or {}
 			local installed_set = {}

@@ -60,6 +60,14 @@ alias s="exec zsh"
 alias c="clear"
 alias v="nvim"
 alias t="tmux"
+# bare `amber` in a Rex pane opens its window in a float; subcommands run inline
+amber() {
+    if (($# == 0)) && [[ -n $REX_BLOCK ]]; then
+        rex do amber >/dev/null
+    else
+        command amber "$@"
+    fi
+}
 
 # ~~~~~~~~~~~ Completion ~~~~~~~~~~~
 
@@ -89,6 +97,8 @@ export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 # handled above instead
 _carapace_init() { carapace _carapace | grep -v 'carapace/bin:\$PATH'; }
 smartcache eval _carapace_init
+# Register the custom spec even when smartcache predates it.
+compdef _carapace_completer cr
 
 # ~~~~~~~~~~~ Sourcing and Plugins ~~~~~~~~~~~
 
@@ -99,7 +109,7 @@ export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {} 2>/dev/null || cat {}'"
 
 # fzf completions
-source ~/fzf-tab/fzf-tab.plugin.zsh
+source $HOMEBREW_PREFIX/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
 
 # atuin
 zvm_after_init_commands+=(
@@ -107,6 +117,31 @@ zvm_after_init_commands+=(
 )
 
 # vim mode
+# p/P paste from the system clipboard (the "+ register), unless another register
+# is named, e.g. "ap. Yanks already go there via ZVM_SYSTEM_CLIPBOARD_ENABLED.
+clip_put_after() {
+    : ${ZVM_REGISTER:=+}
+    zvm_vi_put_after
+}
+clip_put_before() {
+    : ${ZVM_REGISTER:=+}
+    zvm_vi_put_before
+}
+clip_replace_selection() {
+    : ${ZVM_REGISTER:=+}
+    zvm_vi_replace_selection
+}
+_clip_put_bindings() {
+    local w
+    for w in clip_put_after clip_put_before clip_replace_selection; do
+        zvm_define_widget $w
+    done
+    zvm_bindkey vicmd 'p' clip_put_after
+    zvm_bindkey vicmd 'P' clip_put_before
+    zvm_bindkey visual 'p' clip_replace_selection
+    zvm_bindkey visual 'P' clip_replace_selection
+}
+zvm_after_lazy_keybindings_commands+=(_clip_put_bindings)
 source $HOMEBREW_PREFIX/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
 # zoxide

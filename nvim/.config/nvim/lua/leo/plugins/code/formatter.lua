@@ -14,7 +14,7 @@ return {
 				css = { "oxfmt" },
 				html = { "oxfmt" },
 				json = { "oxfmt" },
-				jsonc = { "oxfmt" },
+				jsonc = { "oxfmt_jsonc" },
 				yaml = { "oxfmt" },
 				lua = { "stylua" },
 				python = { "ruff" },
@@ -27,6 +27,15 @@ return {
 			},
 			formatters = {
 				biome = { require_cwd = true },
+				oxfmt_jsonc = {
+					inherit = "oxfmt",
+					prepend_args = function(self, ctx)
+						if self.cwd and self.cwd(self, ctx) then
+							return {}
+						end
+						return { "--config", vim.fn.stdpath("config") .. "/oxfmt-jsonc.json" }
+					end,
+				},
 				rustfmt = {
 					command = vim.fn.expand("~/.cargo/bin/rustfmt"),
 					prepend_args = { "+nightly" },
